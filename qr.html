@@ -2324,7 +2324,7 @@ var qrcode = function() {
 </script>
 <script>{
 const u=document.getElementById("u"),box=document.getElementById("qr");let q;
-u.value=new URLSearchParams(location.search).get("u")||"https://claude.ai/artifact/PmpYmzqZMkrdwbMWkpVVjS";
+u.value=new URLSearchParams(location.search).get("u")||"https://shibili07.github.io/arabian-majlis-menu-site/";
 const draw=()=>{q=qrcode(0,"M");q.addData(u.value.trim()||" ");q.make();box.innerHTML=q.createSvgTag({cellSize:8,margin:32,scalable:true})};
 u.addEventListener("input",draw);draw();
 document.getElementById("p").addEventListener("click",()=>print());
