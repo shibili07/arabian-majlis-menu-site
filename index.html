@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arabian Majlis menu</title>
+<meta name="claude:search" content="A digital restaurant menu for Arabian Majlis, a mandi house. Guests scan a QR code and scroll through mandi, chicken alfam, chicken shawai, juices, mojitos and desserts with prices. Food photos, in woven red, saffron and charcoal with Arabic lettering. Also called a QR menu or menu card.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8f1420">
+<style>
+@font-face{font-family:Rakkas;src:url(fonts/rakkas-arabic-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Rakkas;src:url(fonts/rakkas-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Readex Pro";font-weight:400;src:url(fonts/readex-pro-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Readex Pro";font-weight:400;src:url(fonts/readex-pro-latin-ext-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+20A0-20C0}
+@font-face{font-family:"Readex Pro";font-weight:500;src:url(fonts/readex-pro-latin-500-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Readex Pro";font-weight:500;src:url(fonts/readex-pro-latin-ext-500-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+20A0-20C0}
+@font-face{font-family:"Readex Pro";font-weight:600;src:url(fonts/readex-pro-latin-600-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Readex Pro";font-weight:600;src:url(fonts/readex-pro-latin-ext-600-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+20A0-20C0}
+:root{color-scheme:light;--red:#8f1420;--deep:#6d0c17;--saf:#f6b01e;--coal:#1d1413;--white:#fff;
+--sadu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='40'%3E%3Cpath fill='%231d1413' d='M0 0h48v40H0z'/%3E%3Cpath fill='%23fff' d='M0 2h48v2H0zM0 36h48v2H0z'/%3E%3Cpath fill='%23c2202f' d='M0 6h48v28H0z'/%3E%3Cpath fill='%231d1413' d='M0 6l12 14L0 34zM48 6L36 20l12 14z'/%3E%3Cpath fill='%23fff' d='M24 8l11 12-11 12-11-12z'/%3E%3Cpath fill='%231d1413' d='M24 12l7 8-7 8-7-8z'/%3E%3Cpath fill='%23f6b01e' d='M24 16l3.500 4-3.500 4-3.500-4zM0 14l5 6-5 6zM48 14l-5 6 5 6z'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--red);color:var(--coal);font:16px/1.5 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2{font-family:Rakkas,Georgia,serif;font-weight:400;line-height:1}
+.ar{font-family:Rakkas,"Geeza Pro",serif}
+.sadu{height:40px;background:var(--sadu) center/48px 40px repeat-x}
+svg{display:block}
+a:focus-visible{outline:3px solid var(--saf);outline-offset:-4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<style>
+header{background:var(--red);color:#fff;text-align:center;padding:36px 16px 28px}
+header .ar{white-space:nowrap;font-size:clamp(50px,14vw,100px);line-height:1.15;color:var(--saf)}
+h1{font-size:clamp(38px,10.500vw,72px);margin-top:2px}
+header p.s{font-size:17px;margin:10px auto 0;max-width:44ch}
+#tray{width:min(100%,380px);margin:22px auto 0}
+#tray svg{width:100%;height:auto}
+@media(min-width:820px){header{display:grid;grid-template-columns:1fr 420px;align-items:center;gap:40px;padding-inline:max(32px,calc((100% - 1040px)/2))}#tray{margin:0;width:100%}}
+</style>
+<div class="bar">
+  <div class="top">
+    <a class="brand" href="#top" aria-label="Arabian Majlis, back to top"><span class="ar" lang="ar" dir="rtl">المجلس العربي</span><span>Arabian Majlis</span></a>
+    <input type="search" id="q" placeholder="Search the menu" aria-label="Search the menu">
+    <button type="button" class="burger" popovertarget="all" aria-label="All sections"><i></i></button>
+  </div>
+  <nav id="tabs" aria-label="Menu sections"></nav>
+</div>
+<nav id="all" popover aria-label="All sections"></nav>
+<header id="top">
+  <div>
+  <div class="ar" lang="ar" dir="rtl">المجلس العربي</div>
+  <h1>Arabian Majlis</h1>
+  <p class="s">Mandi, shawai and alfam, made for sharing.</p>
+  </div>
+  <div id="tray"><svg viewBox="0 0 800 800" role="img" aria-label="Chicken alfam on a tray of mandi rice"><defs><linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffdf8a"/><stop offset=".5" stop-color="#cf8d22"/><stop offset="1" stop-color="#8d5410"/></linearGradient><clipPath id="pl"><circle cx="400" cy="400" r="312"/></clipPath><g id="m"><path d="M400 34l14 18-14 18-14-18z" fill="#7a450c"/><path d="M400 43l7 9-7 9-7-9z" fill="#ffe39a"/><circle cx="433" cy="52" r="4" fill="#7a450c"/></g></defs><circle cx="400" cy="412" r="388" fill="#4d0710"/><circle cx="400" cy="400" r="386" fill="url(#gB)"/><circle cx="400" cy="400" r="372" fill="none" stroke="#7a450c" stroke-width="3"/><use href="#m" transform="rotate(0 400 400)"/><use href="#m" transform="rotate(10 400 400)"/><use href="#m" transform="rotate(20 400 400)"/><use href="#m" transform="rotate(30 400 400)"/><use href="#m" transform="rotate(40 400 400)"/><use href="#m" transform="rotate(50 400 400)"/><use href="#m" transform="rotate(60 400 400)"/><use href="#m" transform="rotate(70 400 400)"/><use href="#m" transform="rotate(80 400 400)"/><use href="#m" transform="rotate(90 400 400)"/><use href="#m" transform="rotate(100 400 400)"/><use href="#m" transform="rotate(110 400 400)"/><use href="#m" transform="rotate(120 400 400)"/><use href="#m" transform="rotate(130 400 400)"/><use href="#m" transform="rotate(140 400 400)"/><use href="#m" transform="rotate(150 400 400)"/><use href="#m" transform="rotate(160 400 400)"/><use href="#m" transform="rotate(170 400 400)"/><use href="#m" transform="rotate(180 400 400)"/><use href="#m" transform="rotate(190 400 400)"/><use href="#m" transform="rotate(200 400 400)"/><use href="#m" transform="rotate(210 400 400)"/><use href="#m" transform="rotate(220 400 400)"/><use href="#m" transform="rotate(230 400 400)"/><use href="#m" transform="rotate(240 400 400)"/><use href="#m" transform="rotate(250 400 400)"/><use href="#m" transform="rotate(260 400 400)"/><use href="#m" transform="rotate(270 400 400)"/><use href="#m" transform="rotate(280 400 400)"/><use href="#m" transform="rotate(290 400 400)"/><use href="#m" transform="rotate(300 400 400)"/><use href="#m" transform="rotate(310 400 400)"/><use href="#m" transform="rotate(320 400 400)"/><use href="#m" transform="rotate(330 400 400)"/><use href="#m" transform="rotate(340 400 400)"/><use href="#m" transform="rotate(350 400 400)"/><circle cx="400" cy="400" r="320" fill="#6a3a08"/><image href="img/hero.jpg" x="48" y="54" width="690" height="690" clip-path="url(#pl)"/></svg></div>
+</header>
+<div class="sadu"></div>
+
+<style>
+main{background:#fff;display:block;padding-bottom:28px}
+.wrap,.top,#tabs{max-width:1040px;margin-inline:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,nav a:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+[hidden]{display:none!important}
+.bar{position:sticky;top:0;z-index:5;background:var(--red);box-shadow:0 2px 10px #1d141333}
+.top{display:flex;align-items:center;gap:10px;padding:8px 12px}
+.brand{flex:none;display:flex;flex-direction:column;text-decoration:none;color:#fff;line-height:1.15;font-size:13px;font-weight:600}
+.brand .ar{font-size:21px;font-weight:400;color:var(--saf)}
+.burger{flex:none;width:44px;height:44px;display:grid;place-content:center;border:1px solid #ffffff66;border-radius:10px;background:none}
+.burger i,.burger i::before,.burger i::after{display:block;width:20px;height:2px;border-radius:2px;background:#fff}
+.burger i::before,.burger i::after{content:"";position:relative;top:-6px}
+.burger i::after{top:4px}
+#all{position:fixed;inset:64px 8px auto auto;margin:0;width:min(320px,calc(100% - 16px));max-height:calc(100dvh - 80px);overflow:auto;padding:6px;border:1px solid #e8dcda;border-radius:14px;box-shadow:0 14px 34px #1d141344}
+#all a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;text-decoration:none;color:var(--coal);font-weight:500}
+#all a:hover{background:#f8f3f2}
+#all small{font-size:13px;color:#6b5855}
+#q{flex:1;width:100%;height:44px;border:0;border-radius:10px;background:#fff;padding:0 16px;font:16px "Readex Pro",system-ui,sans-serif;color:var(--coal)}
+#tabs{display:flex;overflow-x:auto;padding:0 8px;scrollbar-width:none;max-width:none;background:#fff;justify-content:safe center}
+#tabs a{flex:none;padding:0 10px;min-height:46px;display:grid;place-items:center;text-decoration:none;font-size:15px;color:#6b5855;border-bottom:3px solid transparent;white-space:nowrap}
+#tabs a.on{color:var(--red);font-weight:600;border-color:var(--red)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:16px 16px 0}
+.filters button{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid #dccbc8;border-radius:10px;background:#fff;font-size:14px;font-weight:500}
+.filters button[aria-pressed=true]{background:var(--coal);border-color:var(--coal);color:#fff}
+
+main{scroll-margin-top:106px}
+details{scroll-margin-top:106px;border-bottom:12px solid #f5efee}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:26px 16px 4px}
+summary::-webkit-details-marker{display:none}
+h2{font-size:34px}
+summary .ar{margin-left:auto;font-size:28px;color:var(--red);line-height:1.2}
+summary::after{content:"";width:9px;height:9px;border:solid var(--coal);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 4px 0;flex:none}
+details[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
+.note{padding:0 16px;color:#6b5855;font-size:14px;max-width:62ch}
+ul{list-style:none;padding:0 16px 8px}
+li{display:grid;grid-template-columns:minmax(0,1fr) 128px;column-gap:16px;align-content:start;padding:22px 0;border-bottom:1px solid #efe5e3}
+li:last-child{border-bottom:0}
+.tags{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin-bottom:6px}
+.best{color:#9a5200}.hot{color:#b3141f}
+.veg,.non{display:inline-block;width:15px;height:15px;border:1.5px solid;border-radius:3px;position:relative;flex:none}
+.veg{color:#0f7a36}.non{color:#9c3413}
+.veg::after,.non::after{content:"";position:absolute;inset:3px;background:currentColor;border-radius:50%}
+.non::after{inset:2.5px 2.5px 3.5px;border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+h3{font-size:17px;font-weight:600;line-height:1.3}
+.price{font-size:17px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+.d{font-size:14px;color:#6b5855;margin-top:6px}
+.sub{display:block;width:max-content;max-width:100%;font-size:19px;color:var(--red);margin-top:4px}
+
+.pic{position:relative;align-self:start;padding-bottom:18px}
+.thumb{height:128px;border-radius:16px;overflow:hidden;display:grid;place-items:center;text-align:center}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.word{font-size:25px;line-height:1.35;padding:8px;background:var(--saf);width:100%;height:100%;display:grid;place-content:center;outline:2px solid #1d141355;outline-offset:-8px;border-radius:16px}
+.thumb.t1 .word{background:var(--red);color:var(--saf);outline-color:#f6b01e88}
+.thumb.t2 .word{background:var(--coal);color:var(--saf);outline-color:#f6b01e88}
+.thumb svg{width:100%;height:100%;background:#fbf1dc}
+.act{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:104px;height:38px;display:flex;background:#fff;border:1px solid #d9c5c2;border-radius:10px;box-shadow:0 4px 10px #1d141324;color:var(--red);font-weight:600;overflow:hidden}
+.act button{flex:1;border:0;background:none;padding:0;font-size:20px;font-weight:600}
+.act button.add{font-size:15px}
+.act span{align-self:center;min-width:28px;text-align:center}
+.size{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.size button{min-height:50px;padding:6px 4px;border:1px solid #dccbc8;border-radius:10px;background:#fff;font-size:12px;line-height:1.3}
+.size b{display:block;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.size button[aria-pressed=true]{border-color:var(--red);background:#fdf0ef;color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+
+#none{padding:56px 16px;text-align:center}
+#none button,.sheet .quiet{margin-top:14px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--coal);background:#fff;font-weight:500}
+#cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:18px 8px;padding:24px 16px 6px}
+#cats a{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;color:var(--coal);font-size:13px;font-weight:500;line-height:1.3}
+#cats .thumb{width:76px;height:76px;border-radius:50%}
+#cats .word{font-size:19px;border-radius:50%;outline:0}
+
+@media(min-width:820px){
+ .top{gap:24px;padding-block:10px}
+ .brand{font-size:15px}
+ .burger{display:none}
+ #tabs{flex-wrap:wrap;justify-content:center;padding-inline:8px}
+ main{scroll-margin-top:156px}
+ details{scroll-margin-top:156px}
+ ul{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+ li:nth-last-child(2):nth-child(odd){border-bottom:0}
+}
+@media(max-width:359px){li{grid-template-columns:minmax(0,1fr) 108px}.thumb{height:108px}}
+
+#go{position:fixed;left:12px;right:12px;bottom:12px;z-index:6;max-width:520px;margin:auto;min-height:56px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 18px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:600;box-shadow:0 8px 24px #1d141355}
+body:has(#go:not([hidden])) footer{padding-bottom:112px}
+.sheet{width:min(520px,100%);max-height:85vh;margin:auto auto 0;padding:22px 18px;border:0;border-radius:18px 18px 0 0;color:var(--coal)}
+.sheet::backdrop{background:#1d1413aa}
+.sheet ul{padding:0;display:block;margin:8px 0 0}
+.sheet li{display:flex;align-items:center;gap:12px;padding:12px 0}
+.sheet li>div:first-child{flex:1}
+.sheet .act{position:static;transform:none;box-shadow:none;flex:none}
+.sheet li>b{min-width:68px;text-align:right;font-variant-numeric:tabular-nums}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:600;border-top:2px solid var(--coal);padding-top:12px}
+.sheet p.d{margin-top:10px}
+.row{display:flex;gap:10px}.row .quiet{flex:1}
+
+footer{background:var(--deep);color:#fff;text-align:center;padding:36px 18px 44px}
+footer .ar{font-size:42px;color:var(--saf);line-height:1.2}
+footer p{font-size:15px}
+footer a{color:var(--saf)}
+</style>
+
+<main><div class="wrap">
+  <nav id="cats" aria-label="All sections"></nav>
+  <div class="filters" role="group" aria-label="Filters">
+    <button type="button" data-f="v" aria-pressed="false"><i class="veg" aria-hidden="true"></i>Veg only</button>
+    <button type="button" data-f="b" aria-pressed="false">Bestsellers</button>
+    <button type="button" data-f="s" aria-pressed="false">Spicy</button>
+  </div>
+  <div id="menu"></div>
+  <div id="none" hidden><p>No dish matches your search.</p><button type="button">Show the full menu</button></div>
+</div></main>
+<button type="button" id="go" hidden></button>
+<dialog class="sheet" aria-labelledby="ot">
+  <h2 id="ot">Your order</h2>
+  <ul id="lines"></ul>
+  <div class="total"><span>Total</span><span id="sum"></span></div>
+  <p class="d">Show this list to our staff to order. Nothing is sent from this page.</p>
+  <div class="row"><button type="button" class="quiet" id="clear">Clear list</button><button type="button" class="quiet" id="close">Back to menu</button></div>
+</dialog>
+<footer><div class="ar" lang="ar">أهلاً وسهلاً</div><p>Please tell our staff about any food allergy before you order.</p><p id="sample"></p><p><a href="credits.html">Photo credits</a></p></footer>
+
+<script>
+{
+/* ============ EDIT THE MENU HERE ============
+   One line per dish: [name, Arabic name, description, price, tags, picture]
+   price    one number, or [quarter, half, full]
+   tags     v = veg, b = bestseller, s = spicy
+   picture  a file in the img folder, or a colour like "#f5d94a" to draw a drink
+            (add tag h for a hot cup). Leave it out to show the Arabic name.
+   Set SAMPLE to false once the real prices are in.
+   Set ORDERING to false to hide the ADD buttons. */
+const SAMPLE = true, ORDERING = true;
+const MENU = [
+ ["mandi", "Mandi", "مندي", "Long-grain rice and slow-cooked meat on one plate. Quarter feeds one, half feeds two, full feeds four.", [
+  ["Chicken mandi", "مندي دجاج", "Tender chicken over spiced mandi rice", [180,340,660], "b", "img/chicken-mandi.jpg"],
+  ["Alfam mandi", "مندي الفحم", "Charcoal-grilled chicken over mandi rice", [200,380,740], "b", "img/alfam-mandi.jpg"],
+  ["Beef mandi", "مندي لحم بقر", "Slow-cooked beef over mandi rice", [270,520,1020], "", "img/beef-mandi.jpg"],
+  ["Mutton mandi", "مندي لحم", "Mutton on the bone, cooked slowly, over mandi rice", [380,740,1450], "", "img/menu/mutton2.jpg"],
+  ["Shawai mandi", "مندي شواية", "Spit-roasted chicken over mandi rice", [200,380,740], "", "img/menu/mandi1.jpg"],
+  ["Kanthari mandi", "مندي حار", "Green chilli chicken over mandi rice", [200,380,740], "s", "img/menu/mandi3.jpg"],
+  ["Peri peri mandi", "مندي بيري بيري", "Peri peri chicken over mandi rice", [200,380,740], "s", "img/menu/mandi2.jpg"],
+  ["Honey chilli mandi", "مندي بالعسل", "Honey chilli chicken over mandi rice", [210,400,780], "", "img/hero.jpg"],
+  ["Fish mandi", "مندي سمك", "Spiced grilled fish over mandi rice", [290,560,1100], "", "img/menu/fish.jpg"],
+  ["Paneer mandi", "مندي بانير", "Grilled paneer over mandi rice", [180,340,660], "v", "img/menu/paneer.jpg"],
+  ["Veg mandi", "مندي خضار", "Roasted vegetables over mandi rice", [150,280,540], "v", "img/menu/veg.jpg"]
+ ]],
+ ["alfam", "Chicken alfam", "الفحم", "Chicken grilled flat over live charcoal, smoky with a light char. Served with mayonnaise and salad.", [
+  ["Chicken alfam", "دجاج الفحم", "Our classic charcoal masala", [140,270,520], "b", "img/menu/alfam1.jpg"],
+  ["Kanthari alfam", "فحم حار", "Green bird's eye chilli marinade, very hot", [160,300,580], "s", "img/alfam.jpg"],
+  ["Honey chilli alfam", "فحم بالعسل", "Sweet, sticky honey and red chilli glaze", [160,300,580], "b", "img/alfam.jpg|90% 95%|2.1"],
+  ["Peri peri alfam", "فحم بيري بيري", "Red chilli, garlic and lemon", [160,300,580], "s", "img/menu/alfam4.jpg"],
+  ["Pepper alfam", "فحم بالفلفل", "Crushed black pepper and garlic", [160,300,580], "s", "img/menu/alfam2.jpg"],
+  ["Mint alfam", "فحم بالنعناع", "Fresh mint, coriander and green chilli", [160,300,580], "", "img/menu/alfam3.jpg"],
+  ["Lemon garlic alfam", "فحم بالليمون", "Mild and tangy, good for children", [160,300,580], "", "img/menu/alfam1.jpg|50% 30%|1.7"],
+  ["Turkish alfam", "فحم تركي", "Yoghurt, paprika and cumin marinade", [170,320,620], "", "img/menu/alfam3.jpg|20% 80%|1.7"]
+ ]],
+ ["shawai", "Chicken shawai", "شواية", "Marinated chicken turned slowly on the spit until the skin is crisp. Served with mayonnaise and salad.", [
+  ["Chicken shawai", "دجاج شواية", "Our classic spit-roast masala", [130,250,480], "b", "img/shawai.jpg"],
+  ["Pepper shawai", "شواية بالفلفل", "Black pepper marinade", [150,280,540], "s", "img/menu/spit1.jpg"],
+  ["Masala shawai", "شواية ماسالا", "Kerala spice rub with curry leaf", [150,280,540], "s", "img/shawai.jpg|20% 40%|1.7"],
+  ["Kanthari shawai", "شواية حارة", "Green bird's eye chilli marinade", [150,280,540], "s", "img/menu/spit1.jpg|80% 60%|1.7"]
+ ]],
+ ["combo", "Combos", "وجبات", "A full meal on one plate.", [
+  ["Family mandi platter", "صحن العائلة", "Mixed chicken and meat on mandi rice, for five to six", 1590, "b", "img/platter.jpg"],
+  ["Chicken alfam with kuboos", "فحم مع خبز", "Quarter alfam, two kuboos, mayonnaise and salad", 170, "", "img/menu/alfam4.jpg"],
+  ["Chicken alfam with mandi rice", "فحم مع رز", "Quarter alfam over a single portion of rice", 200, "", "img/alfam-mandi.jpg"],
+  ["Chicken shawai with kuboos", "شواية مع خبز", "Quarter shawai, two kuboos, mayonnaise and salad", 160, "", "img/shawai.jpg"],
+  ["Chicken shawai with porotta", "شواية مع براتا", "Quarter shawai, two porottas, mayonnaise and salad", 170, "", "img/shawai.jpg|30% 50%|1.5"]
+ ]],
+ ["grill", "Shawarma and grills", "مشاوي", "", [
+  ["Chicken shawarma roll", "شاورما دجاج", "Shaved chicken, garlic sauce and pickles in kuboos", 90, "b", "img/menu/roll.jpg"],
+  ["Shawarma plate", "صحن شاورما", "Shawarma chicken with kuboos, salad and garlic sauce", 180, "", "img/menu/plate.jpg"],
+  ["Chicken tikka", "تكا دجاج", "Six boneless pieces off the skewer", 190, "", "img/menu/tikka.jpg"],
+  ["Chicken seekh kebab", "كباب دجاج", "Two skewers with mint chutney", 170, "", "img/menu/kebab.jpg"],
+  ["Paneer tikka", "تكا بانير", "Charred paneer, onion and capsicum", 180, "v", "img/menu/ptikka.jpg"]
+ ]],
+ ["sides", "Breads and sides", "مقبلات", "", [
+  ["Mandi rice", "أرز مندي", "Single portion", 90, "v", "img/chicken-mandi.jpg|10% 60%|2.5"],
+  ["Kuboos", "خبز", "One piece", 10, "v", "img/menu/kuboos.jpg"],
+  ["Porotta", "براتا", "One piece", 15, "v", "img/menu/porotta.jpg"],
+  ["Hummus", "حمص", "Chickpea and sesame dip with olive oil", 90, "v", "img/menu/hummus.jpg"],
+  ["Green salad", "سلطة", "Cucumber, tomato, onion and lime", 60, "v", "img/menu/salad.jpg"],
+  ["French fries", "بطاطس", "Salted and crisp", 90, "v", "img/menu/fries.jpg"],
+  ["Mayonnaise", "مايونيز", "Extra cup", 20, "", "img/shawai.jpg|50% 95%|2.3"],
+  ["Tomato salsa", "دقوس", "Extra cup", 20, "v", "img/menu/salsa.jpg"]
+ ]],
+ ["juice", "Fresh juices", "عصائر", "Made when you order.", [
+  ["Fresh lime", "عصير ليمون", "Sweet, salted or mixed, with water or soda", 40, "v", "img/menu/lime.jpg"],
+  ["Mint lime", "ليمون بالنعناع", "Lime crushed with fresh mint", 50, "vb", "img/menu/mint.jpg"],
+  ["Ginger lime", "ليمون بالزنجبيل", "Lime with a ginger kick", 50, "v", "#e3d36b"],
+  ["Watermelon juice", "عصير بطيخ", "", 60, "v", "img/menu/melon.jpg"],
+  ["Orange juice", "عصير برتقال", "", 80, "v", "img/menu/orange.jpg"],
+  ["Mango juice", "عصير مانجو", "", 80, "v", "img/menu/mango.jpg"],
+  ["Pineapple juice", "عصير أناناس", "", 70, "v", "img/menu/pine.jpg"],
+  ["Grape juice", "عصير عنب", "", 70, "v", "img/menu/grape.jpg"],
+  ["Pomegranate juice", "عصير رمان", "", 100, "v", "img/menu/pom.jpg"],
+  ["Avocado juice", "عصير أفوكادو", "Thick and creamy", 110, "v", "img/menu/avo.jpg"]
+ ]],
+ ["mojito", "Mojitos", "موهيتو", "Soda over crushed ice, no alcohol.", [
+  ["Classic lime mojito", "موهيتو", "Lime, mint and soda", 80, "vb", "img/menu/mojito.jpg"],
+  ["Blue curacao mojito", "موهيتو أزرق", "", 90, "v", "img/menu/blue.jpg"],
+  ["Green apple mojito", "تفاح أخضر", "", 90, "v", "#9ed24a"],
+  ["Strawberry mojito", "فراولة", "", 90, "v", "img/menu/straw.jpg"],
+  ["Passion fruit mojito", "باشن فروت", "", 90, "v", "#f5a623"]
+ ]],
+ ["shake", "Shakes and falooda", "مخفوقات", "", [
+  ["Royal falooda", "فالودة", "Rose milk, vermicelli, basil seed, nuts and ice cream", 140, "vb", "img/menu/falooda.jpg"],
+  ["Sharjah shake", "شيك الشارقة", "Banana, milk, cocoa and nuts", 100, "vb", "img/menu/banana.jpg"],
+  ["Dates shake", "شيك التمر", "", 110, "v", "#8a5a33"],
+  ["Mango shake", "شيك مانجو", "", 110, "v", "#f9c22e"],
+  ["Chocolate shake", "شيك شوكولاتة", "", 110, "v", "img/menu/choc.jpg"],
+  ["Cookies and cream shake", "شيك أوريو", "", 130, "v", "#8d8580"]
+ ]],
+ ["hot", "Tea, coffee and more", "مشروبات", "", [
+  ["Sulaimani tea", "شاي سليماني", "Black tea with lemon and spice", 15, "vbh", "img/menu/sulai.jpg"],
+  ["Arabic coffee", "قهوة عربية", "Cardamom coffee", 30, "vh", "img/menu/coffee.jpg"],
+  ["Mint tea", "شاي بالنعناع", "", 20, "vh", "img/menu/mtea.jpg"],
+  ["Karak tea", "شاي كرك", "Strong milk tea with cardamom", 25, "vh", "#c58a55"],
+  ["Laban", "لبن", "Salted buttermilk", 40, "v", "img/menu/laban.jpg"],
+  ["Soft drink", "مشروب غازي", "", 40, "v", "img/menu/cola.jpg"],
+  ["Water bottle", "ماء", "1 litre", 20, "v", "img/menu/water.jpg"]
+ ]],
+ ["sweet", "Desserts", "حلويات", "", [
+  ["Kunafa", "كنافة", "Crisp pastry, soft cheese and sugar syrup", 120, "vb", "img/menu/kunafa.jpg"],
+  ["Umm Ali", "أم علي", "Warm milk and pastry pudding with nuts", 100, "v"],
+  ["Baklava", "بقلاوة", "Three pieces", 110, "v", "img/menu/baklava.jpg"],
+  ["Basbousa", "بسبوسة", "Semolina cake soaked in syrup", 80, ""],
+  ["Caramel pudding", "كريم كراميل", "", 70, "", "img/menu/flan.jpg"],
+  ["Ice cream", "آيس كريم", "Two scoops", 70, "v", "img/menu/ice.jpg"]
+ ]]
+];
+/* ============ END OF MENU ============ */
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const rs = n => "₹" + n.toLocaleString("en-IN");
+const SIZES = ["Quarter", "Half", "Full"];
+const items = [], cart = new Map();
+
+const drink = (c, hot) => `<svg viewBox="0 0 100 100" aria-hidden="true">${hot
+  ? `<path d="M38 22q-6 8 0 15M50 18q-6 9 0 18M62 22q-6 8 0 15" fill="none" stroke="#b9a48a" stroke-width="2.5" stroke-linecap="round"/><path d="M26 42h48l-5 30q-2 8-10 8H41q-8 0-10-8z" fill="#fff" stroke="#1d1413" stroke-width="2"/><ellipse cx="50" cy="44" rx="22" ry="4" fill="${c}"/><path d="M73 49q14 0 9 11-3 7-12 7" fill="none" stroke="#1d1413" stroke-width="3"/><path d="M20 85h60" stroke="#1d1413" stroke-width="3" stroke-linecap="round"/>`
+  : `<path d="M60 40L72 8" stroke="#8f1420" stroke-width="4" stroke-linecap="round"/><path d="M28 24h44l-6 60q-1 4-5 4H39q-4 0-5-4z" fill="#fff"/><path d="M30.5 37h39L65 82q0 3-4 3H39q-4 0-4-3z" fill="${c}"/><path d="M38 44l10-3 3 10-10 3zM52 56l10 2-2 10-10-2z" fill="#fff" opacity=".45"/><path d="M28 24h44l-6 60q-1 4-5 4H39q-4 0-5-4z" fill="none" stroke="#1d1413" stroke-width="2"/><circle cx="30" cy="26" r="10" fill="#cfe05a" stroke="#6f8f1f" stroke-width="2"/>`}</svg>`;
+
+const thumb = (it, tone) => {
+  if (it.pic?.startsWith("#")) return `<div class="thumb">${drink(it.pic, it.t.includes("h"))}</div>`;
+  if (it.pic) {
+    const [src, at, zoom] = it.pic.split("|");
+    return `<div class="thumb"><img src="${src}" loading="lazy" alt="${it.n}"${zoom ? ` style="transform:scale(${zoom});transform-origin:${at}"` : ""}></div>`;
+  }
+  return `<div class="thumb t${tone}"><div class="word ar" lang="ar" dir="rtl">${it.a}</div></div>`;
+};
+
+$("#tabs").innerHTML = MENU.map(([id, name]) => `<a href="#${id}">${name}</a>`).join("");
+$("#all").innerHTML = MENU.map(([id, name, , , list]) => `<a href="#${id}">${name}<small>${list.length}</small></a>`).join("");
+const catPics = () => $("#cats").innerHTML = MENU.map(([id, name, arabic], c) => {
+  const it = items.find(x => x.group === name && x.pic) || { a: arabic, t: "" };
+  return `<a href="#${id}">${thumb(it.pic ? it : { ...it, a: arabic }, c % 3)}<span>${name}</span></a>`;
+}).join("");
+$("#menu").innerHTML = MENU.map(([id, name, arabic, note, list], c) => `<details id="${id}" open>
+  <summary><h2>${name}</h2><span class="ar" lang="ar" dir="rtl">${arabic}</span></summary>
+  ${note ? `<p class="note">${note}</p>` : ""}
+  <ul>${list.map(([n, a, d, p, t, pic]) => {
+    const i = items.push({ n, a, d, p, t, pic, size: 0, group: name }) - 1, it = items[i];
+    return `<li data-i="${i}">
+      <div>
+        <div class="tags"><i class="${t.includes("v") ? "veg" : "non"}" role="img" aria-label="${t.includes("v") ? "Veg" : "Non-veg"}"></i>${t.includes("b") ? `<span class="best">Bestseller</span>` : ""}${t.includes("s") ? `<span class="hot">Spicy</span>` : ""}</div>
+        <h3>${n}</h3>
+        ${Array.isArray(p) ? "" : `<div class="price">${rs(p)}</div>`}
+        ${pic ? `<span class="sub ar" lang="ar" dir="rtl">${a}</span>` : ""}
+        ${d ? `<p class="d">${d}</p>` : ""}
+      </div>
+      <div class="pic">${thumb(it, c % 3)}${ORDERING ? `<div class="act"></div>` : ""}</div>
+      ${Array.isArray(p) ? `<div class="size" role="group" aria-label="Portion">${SIZES.map((s, j) => `<button type="button" data-size="${j}" aria-pressed="${j === 0}">${s}<b>${rs(p[j])}</b></button>`).join("")}</div>` : ""}
+    </li>`;
+  }).join("")}</ul>
+</details>`).join("");
+
+catPics();
+
+/* Order list */
+const sized = it => Array.isArray(it.p);
+const keyOf = i => i + ":" + items[i].size;
+const price = key => { const [i, j] = key.split(":"); return sized(items[i]) ? items[i].p[j] : items[i].p; };
+const stepper = (key, name) => `<button type="button" data-step="-1" data-key="${key}" aria-label="Remove one ${name}">−</button><span>${cart.get(key)}</span><button type="button" data-step="1" data-key="${key}" aria-label="Add one ${name}">+</button>`;
+
+const paint = () => {
+  if (!ORDERING) return;
+  $$("#menu li").forEach(li => {
+    const i = li.dataset.i, key = keyOf(i);
+    li.querySelector(".act").innerHTML = cart.has(key) ? stepper(key, items[i].n)
+      : `<button type="button" class="add" data-step="1" data-key="${key}" aria-label="Add ${items[i].n}">ADD</button>`;
+  });
+  let count = 0, total = 0;
+  $("#lines").innerHTML = [...cart].map(([key, q]) => {
+    const [i, j] = key.split(":"), it = items[i];
+    count += q; total += q * price(key);
+    return `<li><div><h3>${it.n}</h3>${sized(it) ? `<span class="d">${SIZES[j]}</span>` : ""}</div><div class="act">${stepper(key, it.n)}</div><b>${rs(q * price(key))}</b></li>`;
+  }).join("");
+  $("#sum").textContent = rs(total);
+  $("#go").hidden = !count;
+  $("#go").innerHTML = `<span>${count} item${count > 1 ? "s" : ""}, ${rs(total)}</span><span>View order</span>`;
+  if (!count) $(".sheet").close();
+};
+
+/* Search and filters */
+const apply = () => {
+  const q = $("#q").value.trim().toLowerCase();
+  const on = $$("[data-f][aria-pressed=true]").map(b => b.dataset.f);
+  let any = false;
+  $$("#menu details").forEach(sec => {
+    let shown = 0;
+    sec.querySelectorAll("li").forEach(li => {
+      const it = items[li.dataset.i];
+      const ok = `${it.n} ${it.a} ${it.d} ${it.group}`.toLowerCase().includes(q) && on.every(f => it.t.includes(f));
+      li.hidden = !ok; if (ok) shown++;
+    });
+    sec.hidden = !shown;
+    $$(`#tabs a[href="#${sec.id}"], #all a[href="#${sec.id}"]`).forEach(a => a.hidden = !shown);
+    if (shown) { any = true; if (q || on.length) sec.open = true; }
+  });
+  $("#none").hidden = any;
+  $("#cats").hidden = !!(q || on.length);
+  mark();
+};
+
+/* Highlight the section in view */
+let current;
+const mark = () => {
+  const seen = $$("#menu details:not([hidden])");
+  let cur = seen.filter(s => s.getBoundingClientRect().top < $(".bar").offsetHeight + 40).at(-1) || seen[0];
+  if (innerHeight + scrollY > document.documentElement.scrollHeight - 8) cur = seen.at(-1);
+  if (cur === current) return;
+  current = cur;
+  $$("#tabs a").forEach(a => a.classList.toggle("on", !!cur && a.hash === "#" + cur.id));
+  const a = $("#tabs a.on");
+  if (a) $("#tabs").scrollTo({ left: a.offsetLeft - $("#tabs").offsetLeft - ($("#tabs").clientWidth - a.offsetWidth) / 2 });
+};
+
+addEventListener("click", e => {
+  const b = e.target.closest("button, #tabs a, #cats a, #all a");
+  if (!b) return;
+  if (b.matches("a")) { $(b.hash).open = true; if (b.closest("#all")) $("#all").hidePopover(); }
+  else if (b.dataset.step) {
+    const q = (cart.get(b.dataset.key) || 0) + +b.dataset.step;
+    q > 0 ? cart.set(b.dataset.key, q) : cart.delete(b.dataset.key);
+    paint();
+  } else if (b.dataset.size) {
+    items[b.closest("li").dataset.i].size = +b.dataset.size;
+    b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    paint();
+  } else if (b.dataset.f) {
+    b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+    apply();
+  } else if (b.closest("#none")) {
+    $("#q").value = "";
+    $$("[data-f]").forEach(x => x.setAttribute("aria-pressed", "false"));
+    apply();
+  } else if (b.id === "go") $(".sheet").showModal();
+  else if (b.id === "close") $(".sheet").close();
+  else if (b.id === "clear") { cart.clear(); paint(); }
+});
+$("#q").addEventListener("input", () => {
+  apply();
+  if ($("main").getBoundingClientRect().top > $(".bar").offsetHeight) $("main").scrollIntoView();
+});
+addEventListener("scroll", mark, { passive: true });
+
+if (SAMPLE) $("#sample").textContent = "Preview menu with sample dishes, prices and photos.";
+paint(); mark();
+}
+</script>
+</body>
+</html>
